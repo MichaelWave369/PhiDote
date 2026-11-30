@@ -1,0 +1,9 @@
+[package]
+name = "phidote"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Local-first knowledge admission policy prototype"
+
+[dependencies]
+sha2 = "=0.10.9"

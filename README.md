@@ -1,0 +1,22 @@
+# ΦDote | PhiDote
+
+**Learn without surrendering integrity.**
+
+An MIT-licensed, local-first defensive knowledge admission research engine from PHI369 Labs. Operation Antidote is the mission; PhiDote is the project.
+
+## Mission 01: Admission Core
+
+A small Rust library separates untrusted artifacts from explicit trusted policy. Default outcome is quarantine. Exact source plus SHA-256 approval can admit bytes; mismatched expected digests, revoked content, invalid source labels and oversize artifacts reject. Revocation covers all aliases of the same digest. Decisions expose reason codes and observed hashes without storing payloads.
+
+Admission means only that the local policy permits the exact bytes. It does **not** certify truth, safety, origin, semantic correctness or absence of model backdoors.
+
+```sh
+cargo test --all-targets
+cargo test --doc
+```
+
+No crawler, model training, network service, persistent memory writes, or production adapters. Tests use harmless synthetic fixtures. The trusted caller is responsible for authenticated approval and for actually enforcing the decision before any downstream use. Input is already in memory; ingestion must separately enforce streaming and allocation limits.
+
+See [threat model](docs/THREAT_MODEL.md) and [nine-phase roadmap](docs/ROADMAP.md).
+
+**Truth Above Slop. Evidence Above Assumption. Integrity Above Velocity.**
