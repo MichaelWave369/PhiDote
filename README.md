@@ -34,3 +34,7 @@ This is not production-ready: whole-store rollback and tail truncation require a
 ## Mission 02C: authenticated operator boundary and exact recovery
 
 `OperatorStore` verifies role-specific HMAC commands bound to the store, previous head, operation and payload. A distinct recovery role can reconstruct one missing event only when its computed journal receipt exactly matches the independently trusted checkpoint. No checkpoint reset, arbitrary recovery or automatic repair. See [operator and recovery contract](docs/OPERATOR_RECOVERY.md).
+
+## Mission 02D1: revocation reserve and persistent denial
+
+`GuardedStore` reserves 16 of 256 journal events for revocations and durably records a denial marker before attempting a current, authenticated revocation. Successful revocation clears that marker only after the anchored journal commit is verified; failure or interruption leaves guarded admission halted across restarts. The independent gate must be protected from rollback just like the anchor. Fresh provisioning only; no public unlock, migration, or rollover yet. See [guard contract](docs/PERSISTENT_DENIAL.md).

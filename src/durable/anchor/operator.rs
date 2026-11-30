@@ -72,7 +72,11 @@ pub struct Command<'a> {
 }
 
 fn command_mac(key: &[u8; 32], command: &Command<'_>) -> Result<HmacSha256> {
-    if command.previous.sequence >= MAX_EVENTS { return Err(Error::Invalid); }
+    if command.previous.sequence > MAX_EVENTS
+        || (command.previous.sequence == MAX_EVENTS
+            && !(command.scope == Scope::Apply && matches!(command.operation, Operation::Revoke { .. }))) {
+        return Err(Error::Invalid);
+    }
     let event = command.operation.event()?;
     let mut m = mac(key);
     m.update(b"PhiDote/operator-command/v1");
@@ -148,3 +152,6 @@ impl<A: TrustedAnchor> OperatorStore<A> {
         Ok(Self::attach(AnchoredStore::attach(journal, anchor)?, keys))
     }
 }
+
+mod guard;
+pub use guard::{DenialGate, GuardedStore, REVOCATION_RESERVE};

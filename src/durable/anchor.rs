@@ -128,4 +128,4 @@ impl AnchoredStore<SqliteAnchor> {
 }
 
 mod operator;
-pub use operator::{OperatorStore, OperatorKeys, Operation, Command, Scope, sign_command};
+pub use operator::{OperatorStore, OperatorKeys, Operation, Command, Scope, sign_command, DenialGate, GuardedStore, REVOCATION_RESERVE};

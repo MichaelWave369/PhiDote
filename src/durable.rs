@@ -21,6 +21,7 @@ pub enum Error {
     NotQuarantined,
     AnchorMismatch,
     Unauthorized,
+    Halted,
 }
 impl From<rusqlite::Error> for Error {
     fn from(e: rusqlite::Error) -> Self { Self::Sql(e) }
@@ -236,4 +237,4 @@ impl DurableStore {
 }
 
 mod anchor;
-pub use anchor::{AnchoredStore, SqliteAnchor, TrustedAnchor, OperatorStore, OperatorKeys, Operation, Command, Scope, sign_command};
+pub use anchor::{AnchoredStore, SqliteAnchor, TrustedAnchor, OperatorStore, OperatorKeys, Operation, Command, Scope, sign_command, DenialGate, GuardedStore, REVOCATION_RESERVE};
