@@ -16,3 +16,5 @@ No automatic reconciliation: crash between commits can cause availability loss. 
 
 ## Synthetic acceptance
 Ten tests cover restart, old-copy restoration, suffix deletion on a live handle, missing/wrong anchor, stale writers, unanchored mutation, invalid operations, injected acknowledgement loss after authority commit and authority refusal before commit. Acknowledgement loss is a controlled fault simulation, not physical power-loss testing.
+
+Mission 02C adds explicit [exact single-event recovery](OPERATOR_RECOVERY.md) under a separate recovery role. No automatic reconciliation or anchor reset is introduced.

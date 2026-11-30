@@ -30,3 +30,7 @@ This is not production-ready: whole-store rollback and tail truncation require a
 ## Mission 02B: independently anchored admission
 
 `AnchoredStore` adds a trusted monotonic checkpoint authority. It checks journal identity and head before returning decisions, advances the checkpoint before committing mutations, and refuses mismatches, missing anchors and stale writes. A separate SQLite reference anchor is supplied; it is secure against journal rollback only when the anchor is independently protected. See [anchor contract](docs/TRUSTED_ANCHOR.md). Legacy DurableStore remains unanchored; no automatic migration or reconciliation.
+
+## Mission 02C: authenticated operator boundary and exact recovery
+
+`OperatorStore` verifies role-specific HMAC commands bound to the store, previous head, operation and payload. A distinct recovery role can reconstruct one missing event only when its computed journal receipt exactly matches the independently trusted checkpoint. No checkpoint reset, arbitrary recovery or automatic repair. See [operator and recovery contract](docs/OPERATOR_RECOVERY.md).
