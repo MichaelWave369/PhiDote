@@ -12,3 +12,5 @@ Only authenticated manifests produce VerifiedManifest. Verify one indexed chunk 
 A correct signature does not prove factual correctness, absence of backdoors or safety. Signer compromise, key rotation and revocation, durable checkpoint/rollback authority, explicit artifact admission, index integration, immutable staging and external format parser remain future work. No dependency lockfile or physical crash qualification. Do not treat the result as a production security certification.
 
 Twelve benign tests exercise stream receipts, signer and identity rejection, weak keys, tampered fields/signatures, rollback/equivocation, bounded geometry, damaged/reordered chunks, short/trailing streams, random-access validation, fragmented I/O, I/O errors and canonical transcript stability. Existing 67 tests unchanged.
+
+Mission 03B adds an opt-in [durable version authority](VERSION_AUTHORITY.md). The original standalone verifier remains unchanged and must not be exposed as a substitute for the authority policy.

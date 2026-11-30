@@ -50,3 +50,7 @@ The new opt-in IndexedStore uses an independent protected SQLite revocation inde
 ## Mission 03A: signed artifact manifests
 
 `artifact::authenticate` checks an Ed25519 signature against a host-pinned public key, canonical manifest bytes, artifact identity and an optional externally trusted version/digest checkpoint. The resulting private verified-manifest type validates individual SHA-256 chunks or a complete bounded-memory stream, rejecting truncation, extra bytes and altered chunks. See [artifact contract](docs/ARTIFACT_INTEGRITY.md). No automatic checkpoint advancement, model loading or revocation-index integration yet.
+
+## Mission 03B: durable artifact version authority
+
+`VersionAuthority` is an independently protected SQLite policy store with explicit publisher registration, global signer revocation, compare-and-swap key rotation and transactional full-stream verification before checkpoint advancement. Versions and exact manifest/content digests persist across restart. See [authority contract](docs/VERSION_AUTHORITY.md). This is not a model execution permission or proof of semantic safety; storage rollback protection and privileged operator isolation are host prerequisites.
