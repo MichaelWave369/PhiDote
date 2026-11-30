@@ -12,3 +12,5 @@ Authenticated rollover to a new bounded journal while preserving revoked state, 
 
 ## Tests
 Ten new synthetic tests cover successful revoke/restart, reserved capacity, full-journal persistent halt, wrong-role/forged and stale requests, missing/wrong gate, authority refusal with another live handle, interrupted intent and no overwrite. The two capacity tests use trusted-only synthetic setup to populate the journal. Existing tests remain.
+
+Mission 02D2 adds [authenticated rollover](ROLLOVER.md), not a general unlock. The original pending request must be supplied and verified; the old store remains archived.

@@ -38,3 +38,7 @@ This is not production-ready: whole-store rollback and tail truncation require a
 ## Mission 02D1: revocation reserve and persistent denial
 
 `GuardedStore` reserves 16 of 256 journal events for revocations and durably records a denial marker before attempting a current, authenticated revocation. Successful revocation clears that marker only after the anchored journal commit is verified; failure or interruption leaves guarded admission halted across restarts. The independent gate must be protected from rollback just like the anchor. Fresh provisioning only; no public unlock, migration, or rollover yet. See [guard contract](docs/PERSISTENT_DENIAL.md).
+
+## Mission 02D2: authenticated generation rollover
+
+A recovery-role command can stage a new journal and anchor, copy all distinct revoked fingerprints (including an exact pending revocation), drop old approvals, then atomically switch the independently protected gate to the new store ID. Old guarded handles are denied. Old files remain evidence. Capacity, missing pending evidence, or any mismatch refuses the transition. See [rollover contract](docs/ROLLOVER.md).

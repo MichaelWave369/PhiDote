@@ -154,4 +154,4 @@ impl<A: TrustedAnchor> OperatorStore<A> {
 }
 
 mod guard;
-pub use guard::{DenialGate, GuardedStore, REVOCATION_RESERVE};
+pub use guard::{DenialGate, GuardedStore, REVOCATION_RESERVE, RolloverPlan, sign_rollover, MAX_GENERATIONS};
