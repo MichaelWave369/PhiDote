@@ -111,3 +111,6 @@ impl GuardedStore<SqliteAnchor> {
         Self::attach(OperatorStore::attach(store, keys), DenialGate::create(gate, &id)?)
     }
 }
+
+mod rollover;
+pub use rollover::{RolloverPlan, sign_rollover, MAX_GENERATIONS};

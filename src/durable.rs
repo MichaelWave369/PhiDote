@@ -237,4 +237,4 @@ impl DurableStore {
 }
 
 mod anchor;
-pub use anchor::{AnchoredStore, SqliteAnchor, TrustedAnchor, OperatorStore, OperatorKeys, Operation, Command, Scope, sign_command, DenialGate, GuardedStore, REVOCATION_RESERVE};
+pub use anchor::{AnchoredStore, SqliteAnchor, TrustedAnchor, OperatorStore, OperatorKeys, Operation, Command, Scope, sign_command, DenialGate, GuardedStore, REVOCATION_RESERVE, RolloverPlan, sign_rollover, MAX_GENERATIONS};
