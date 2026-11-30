@@ -1,6 +1,6 @@
 # Φ Operation Antidote
 
-Mission 01 is merged. Mission 02A implements a bounded local authenticated journal; external anchoring and host authorization remain open. Remaining milestones are proposed. No production integrations or model protection claims.
+Mission 01 is merged. Mission 02A is merged. Mission 02B adds an independent checkpoint contract and reference SQLite anchor. Host authorization, qualified independent storage and recovery remain open. Remaining milestones are proposed. No production integrations or model protection claims.
 
 | Phase | Objective | Acceptance gate |
 | --- | --- | --- |

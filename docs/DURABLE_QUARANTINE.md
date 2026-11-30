@@ -20,3 +20,5 @@ Quarantine retains exact plaintext bytes; approval and revocation are metadata e
 ## Verification
 
 Ten synthetic integration tests exercise restart, exact source scoping, digest-wide revocation, stale heads, wrong key/ID, create/open separation, payload/metadata tampering, sequence gaps, invalid inputs and capacity. Existing Mission 01 tests remain unchanged. No live poisoning or model training.
+
+Mission 02B adds a separate [anchored interface](TRUSTED_ANCHOR.md); the above limitations continue to apply to unanchored DurableStore.

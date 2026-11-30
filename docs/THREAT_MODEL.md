@@ -22,3 +22,7 @@ Use local benign synthetic test material only. No live poisoning or external tar
 ## R0.2A durable extension
 
 The preceding limitations describe the original in-memory API. The separate DurableStore adds SQLite persistence, bounded quarantine payloads and HMAC event receipts, with replay denial against the current head. It does not authenticate operators or external source identity. Whole-store rollback, suffix deletion, key compromise, direct hostile SQLite files, physical disk exhaustion and compromised hosts remain outside its security guarantee. See [durable contract](DURABLE_QUARANTINE.md).
+
+## R0.2B anchored extension
+
+AnchoredStore denies a valid old journal when the independently trusted checkpoint differs. It uses anchor-first commit ordering; interrupted writes may lock out the store. The SQLite reference anchor is not itself tamper-proof or rollback-resistant if the attacker controls both files. Legacy APIs do not enforce anchoring. See [anchor contract](TRUSTED_ANCHOR.md).

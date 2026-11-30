@@ -19,6 +19,7 @@ pub enum Error {
     Stale,
     Capacity,
     NotQuarantined,
+    AnchorMismatch,
 }
 impl From<rusqlite::Error> for Error {
     fn from(e: rusqlite::Error) -> Self { Self::Sql(e) }
@@ -209,6 +210,10 @@ impl DurableStore {
     }
 
     fn append(&mut self, head: Head, event: Event<'_>) -> Result<Head> {
+        self.append_with(head, event, |_, _| Ok(()))
+    }
+
+    fn append_with(&mut self, head: Head, event: Event<'_>, before_commit: impl FnOnce(Head, Head) -> Result<()>) -> Result<Head> {
         // Serialize writers, verify complete history and compare-and-append atomically.
         let tx = self.conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let mut state = reconstruct(&tx, &self.key, &self.id)?;
@@ -223,7 +228,11 @@ impl DurableStore {
         let next = Head { sequence: head.sequence + 1, tag: event_mac(&self.key, &self.id, head, &event).finalize().into_bytes().into() };
         tx.execute("INSERT INTO events VALUES(?1,?2,?3,?4,?5,?6)",
             params![next.sequence as i64, event.kind as i64, event.source, &event.digest.0[..], event.payload, &next.tag[..]])?;
+        before_commit(head, next)?;
         tx.commit()?;
         Ok(next)
     }
 }
+
+mod anchor;
+pub use anchor::{AnchoredStore, SqliteAnchor, TrustedAnchor};
