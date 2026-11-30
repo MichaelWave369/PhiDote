@@ -126,3 +126,6 @@ impl AnchoredStore<SqliteAnchor> {
         Self::attach(journal, anchor)
     }
 }
+
+mod operator;
+pub use operator::{OperatorStore, OperatorKeys, Operation, Command, Scope, sign_command};
