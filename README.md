@@ -42,3 +42,7 @@ This is not production-ready: whole-store rollback and tail truncation require a
 ## Mission 02D2: authenticated generation rollover
 
 A recovery-role command can stage a new journal and anchor, copy all distinct revoked fingerprints (including an exact pending revocation), drop old approvals, then atomically switch the independently protected gate to the new store ID. Old guarded handles are denied. Old files remain evidence. Capacity, missing pending evidence, or any mismatch refuses the transition. See [rollover contract](docs/ROLLOVER.md).
+
+## Mission 02E: indexed revocation
+
+The new opt-in IndexedStore uses an independent protected SQLite revocation index with up to 65,536 distinct fingerprints. Signed indexed revocations consume no journal events; authenticated rollover retains the index in place and starts an empty journal. The earlier GuardedStore remains unchanged. Fresh provisioning only: no legacy migration or automatic unlock. See [index contract](docs/REVOCATION_INDEX.md).

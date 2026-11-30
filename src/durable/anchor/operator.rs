@@ -155,3 +155,6 @@ impl<A: TrustedAnchor> OperatorStore<A> {
 
 mod guard;
 pub use guard::{DenialGate, GuardedStore, REVOCATION_RESERVE, RolloverPlan, sign_rollover, MAX_GENERATIONS};
+
+mod index;
+pub use index::{IndexedStore, RevocationIndex, IndexHead, IndexRevoke, IndexRollover, sign_index_revoke, sign_index_rollover, MAX_INDEX_REVOKED};
