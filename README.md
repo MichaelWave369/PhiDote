@@ -46,3 +46,7 @@ A recovery-role command can stage a new journal and anchor, copy all distinct re
 ## Mission 02E: indexed revocation
 
 The new opt-in IndexedStore uses an independent protected SQLite revocation index with up to 65,536 distinct fingerprints. Signed indexed revocations consume no journal events; authenticated rollover retains the index in place and starts an empty journal. The earlier GuardedStore remains unchanged. Fresh provisioning only: no legacy migration or automatic unlock. See [index contract](docs/REVOCATION_INDEX.md).
+
+## Mission 03A: signed artifact manifests
+
+`artifact::authenticate` checks an Ed25519 signature against a host-pinned public key, canonical manifest bytes, artifact identity and an optional externally trusted version/digest checkpoint. The resulting private verified-manifest type validates individual SHA-256 chunks or a complete bounded-memory stream, rejecting truncation, extra bytes and altered chunks. See [artifact contract](docs/ARTIFACT_INTEGRITY.md). No automatic checkpoint advancement, model loading or revocation-index integration yet.

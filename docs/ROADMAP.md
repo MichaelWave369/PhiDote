@@ -1,6 +1,6 @@
 # Φ Operation Antidote
 
-Mission 01 is merged. Mission 02A is merged. Mission 02B is merged. Mission 02C is merged. Mission 02D1 is merged. Mission 02D2 is merged. Mission 02E adds a separate bounded persistent revocation index for fresh deployments, removing the journal's 239-fingerprint rollover limit on that path. Legacy migration, index exhaustion recovery, key lifecycle, qualified independent storage and broader recovery remain open. Remaining milestones are proposed. No production integrations or model protection claims.
+Mission 01 is merged. Mission 02A is merged. Mission 02B is merged. Mission 02C is merged. Mission 02D1 is merged. Mission 02D2 is merged. Mission 02E is merged. Mission 03A adds signed manifests and bounded streaming verification; durable version policy and artifact admission integration remain open. Legacy migration, index exhaustion recovery, key lifecycle, qualified independent storage and broader recovery remain open. Remaining milestones are proposed. No production integrations or model protection claims.
 
 | Phase | Objective | Acceptance gate |
 | --- | --- | --- |
