@@ -12,3 +12,5 @@ Failed revoke before anchor commit is still a failure requiring host denial; a s
 
 ## Tests
 Ten benign integration tests exercise valid role workflow, key separation, forged tags, wrong role/store/source/digest/payload, replay across restart, exact recovery after simulated lost acknowledgement, wrong event, wrong recovery role and healthy-anchor refusal. Existing 30 tests remain.
+
+Mission 02D1 adds a separate [guarded interlock](PERSISTENT_DENIAL.md). Exact journal recovery does not clear a pending denial marker. Guarded consumers must never use the legacy API as a fallback.

@@ -1,6 +1,6 @@
 # Φ Operation Antidote
 
-Mission 01 is merged. Mission 02A is merged. Mission 02B is merged. Mission 02C adds role-scoped command authentication and exact single-event recovery; key lifecycle, qualified independent storage, capacity rollover and broader recovery remain open. Remaining milestones are proposed. No production integrations or model protection claims.
+Mission 01 is merged. Mission 02A is merged. Mission 02B is merged. Mission 02C is merged. Mission 02D1 adds reserved revocation capacity and a persistent denial interlock. Authenticated rollover and release from halt, key lifecycle, qualified independent storage and broader recovery remain open. Remaining milestones are proposed. No production integrations or model protection claims.
 
 | Phase | Objective | Acceptance gate |
 | --- | --- | --- |
