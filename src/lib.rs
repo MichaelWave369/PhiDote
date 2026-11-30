@@ -104,3 +104,5 @@ impl Policy {
 }
 
 pub mod durable;
+
+pub mod artifact;
