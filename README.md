@@ -20,3 +20,9 @@ No crawler, model training, network service, persistent memory writes, or produc
 See [threat model](docs/THREAT_MODEL.md) and [nine-phase roadmap](docs/ROADMAP.md).
 
 **Truth Above Slop. Evidence Above Assumption. Integrity Above Velocity.**
+
+## Mission 02A: durable quarantine and authenticated journal
+
+The optional host-controlled Rust API `phidote::durable::DurableStore` stores bounded quarantine bytes, approvals and revocations in a local SQLite journal. HMAC-SHA-256 receipts bind event sequence, predecessor, store ID and event content; explicit creation and existing-only reopen avoid accidental resets. Stale head tokens reject replay against the current history. Every read and write reconstructs and authenticates the journal in a transaction. See [Mission 02A contract](docs/DURABLE_QUARANTINE.md).
+
+This is not production-ready: whole-store rollback and tail truncation require a separately trusted anchor; the host must authenticate operators, protect keys and enforce decisions. Payloads are plaintext. No automatic training or downstream memory writes.

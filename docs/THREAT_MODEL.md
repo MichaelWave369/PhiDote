@@ -18,3 +18,7 @@ Protect artifact integrity, admission decisions, persistent memory and downstrea
 No truth oracle. No ability to remove trained-in backdoors. No cryptographic source authentication, signed manifests, persistence, lineage propagation, production isolation or audit tamper resistance yet. Revocations disappear on restart. Policy is in memory and its size is not bounded; a trusted caller must limit approval volume. Source labels are identifiers, not verified URLs. This API does not stop any caller from ignoring a decision; integrations need fail-closed enforcement. The SHA-256 dependency is exact-version constrained but transitive resolution is not yet locked.
 
 Use local benign synthetic test material only. No live poisoning or external target testing.
+
+## R0.2A durable extension
+
+The preceding limitations describe the original in-memory API. The separate DurableStore adds SQLite persistence, bounded quarantine payloads and HMAC event receipts, with replay denial against the current head. It does not authenticate operators or external source identity. Whole-store rollback, suffix deletion, key compromise, direct hostile SQLite files, physical disk exhaustion and compromised hosts remain outside its security guarantee. See [durable contract](DURABLE_QUARANTINE.md).

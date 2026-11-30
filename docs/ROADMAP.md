@@ -1,6 +1,6 @@
 # Φ Operation Antidote
 
-All milestones are proposed except the Mission 01 prototype in this branch. No production integrations or model protection claims.
+Mission 01 is merged. Mission 02A implements a bounded local authenticated journal; external anchoring and host authorization remain open. Remaining milestones are proposed. No production integrations or model protection claims.
 
 | Phase | Objective | Acceptance gate |
 | --- | --- | --- |
