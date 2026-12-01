@@ -25,6 +25,13 @@ pub enum Error {
     Truncated { index: usize },
     TrailingBytes,
     Io(io::Error),
+    Storage(rusqlite::Error),
+    AuthorityIntegrity,
+    AuthorityCapacity,
+    UnknownArtifact,
+    AlreadyRegistered,
+    RevokedSigner,
+    StaleAuthority,
 }
 pub type Result<T> = std::result::Result<T, Error>;
 
@@ -172,3 +179,6 @@ impl VerifiedManifest {
         })
     }
 }
+
+mod authority;
+pub use authority::{VersionAuthority, ArtifactState, MAX_ARTIFACT_IDS, MAX_REVOKED_SIGNERS};
