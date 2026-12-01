@@ -230,3 +230,13 @@ impl<A: TrustedAnchor> IndexedStore<A> {
         Ok(result)
     }
 }
+
+impl<A: TrustedAnchor> IndexedStore<A> {
+    /// Internal snapshot check for already computed evidence. Same protected
+    /// index and active generation as artifact admission; no external callback.
+    pub(crate) fn check_evidence_digests(
+        &mut self, digests: &[Fingerprint],
+    ) -> crate::artifact::Result<[u8;32]> {
+        self.with_artifact_check(digests, Ok)
+    }
+}
