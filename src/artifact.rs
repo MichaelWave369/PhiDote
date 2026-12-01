@@ -32,6 +32,10 @@ pub enum Error {
     AlreadyRegistered,
     RevokedSigner,
     StaleAuthority,
+    StagingCapacity,
+    RevokedContent,
+    StaleStage,
+    Index(crate::durable::Error),
 }
 pub type Result<T> = std::result::Result<T, Error>;
 
@@ -182,3 +186,4 @@ impl VerifiedManifest {
 
 mod authority;
 pub use authority::{VersionAuthority, ArtifactState, MAX_ARTIFACT_IDS, MAX_REVOKED_SIGNERS};
+pub use authority::{StagedArtifact, AdmittedArtifact, MAX_STAGED_BYTES};
