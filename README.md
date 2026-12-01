@@ -62,3 +62,7 @@ The trusted host can stage up to 16 MiB of privately owned artifact bytes using 
 ## Mission 03C2: verified selective chunk streaming
 
 `VersionAuthority::begin_stream` verifies a complete signed artifact with bounded memory, checks every chunk fingerprint plus manifest and content fingerprints against the live index, then commits the version and issues an opaque process-local session. `admit_chunk` verifies freshly read exact bytes and live policy for each requested chunk, releasing only private owned bytes. Supports the existing 256 GiB manifest geometry and 4 MiB chunk cap without retaining the complete artifact. See [streaming contract](docs/CHUNK_STREAMING.md). No file-backed immutable storage, model loading or recall of previously released bytes.
+
+## Mission 04A: deterministic structured-claim checks
+
+The new `semantic::Validator` checks bounded typed integer claims against host-configured reference facts and exact postfix rules. Reports distinguish consistency, inconsistency and uncertainty, and flag contradictory assertions in identical context/subject/property/unit scopes. Empty, conflicted or uncertain batches never pass. No arbitrary code execution, automatic admission, natural-language extraction or truth certification. See [semantic contract](docs/SEMANTIC_VALIDATION.md).
