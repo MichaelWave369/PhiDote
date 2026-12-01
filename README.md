@@ -70,3 +70,7 @@ The new `semantic::Validator` checks bounded typed integer claims against host-c
 ## Mission 04B: evidence-linked semantic receipts
 
 `semantic::EvidenceValidator` requires exact source labels and content fingerprints for reference facts, commits the complete configured policy and ordered claims with canonical SHA-256 transcripts, records rule fingerprints and declared fact dependencies, and supports deterministic receipt replay. A bounded labeled corpus evaluator reports correct passes/holds, false passes/holds and invalid cases separately. These are synthetic policy outcomes, not calibrated truth estimates. See [receipt contract](docs/SEMANTIC_RECEIPTS.md).
+
+## Mission 05A: declared source lineage and corroboration
+
+`semantic::lineage::Lineage` validates a bounded source ancestry DAG and conservatively groups connected sources through ancestry, exact byte fingerprints and reviewed correlation domains. Unknown ancestry cannot count as independent support. A scoped assessment requires at least two reviewed nonconflicting groups, with any relevant contradiction or unresolved group holding for review. See [lineage contract](docs/SOURCE_LINEAGE.md). This is conditional on host-reviewed provenance, not automatic discovery or proof of truth.

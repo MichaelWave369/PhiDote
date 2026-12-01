@@ -217,3 +217,5 @@ impl Validator {
 
 mod evidence;
 pub use evidence::{EvidenceLink, EvidenceValidator, EvidenceReceipt, ClaimTrace, ReferenceTrace, ReplayError, EvaluationCase, EvaluationMetrics, evaluate_corpus, MAX_CASES};
+
+pub mod lineage;
