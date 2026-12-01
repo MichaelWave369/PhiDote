@@ -166,3 +166,6 @@ impl VersionAuthority {
 
 mod staging;
 pub use staging::{StagedArtifact, AdmittedArtifact, MAX_STAGED_BYTES};
+
+mod streaming;
+pub use streaming::{StreamSession, AdmittedChunk};

@@ -187,3 +187,4 @@ impl VerifiedManifest {
 mod authority;
 pub use authority::{VersionAuthority, ArtifactState, MAX_ARTIFACT_IDS, MAX_REVOKED_SIGNERS};
 pub use authority::{StagedArtifact, AdmittedArtifact, MAX_STAGED_BYTES};
+pub use authority::{StreamSession, AdmittedChunk};

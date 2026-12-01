@@ -11,3 +11,5 @@ The index lock serializes indexed operations; the version authority transaction 
 The 16 MiB cap deliberately does not support full modern model weights. Larger verified immutable staging, chunk leases, durable receipts, key lifecycle, independently protected storage qualification, aggregate quotas, lockfile and production integration remain held. The earlier 256 GiB streaming verifier remains verification-only.
 
 Twelve synthetic tests cover source replacement, pre/post-stage content and manifest revocation, signer revocation/rotation, stale version, rollover, cross-authority denial, failed streams, pre-read bounds/signature and halted index. All previous 89 tests unchanged.
+
+Mission 03C2 adds [selective chunk streaming](CHUNK_STREAMING.md) as a separate process-local path for larger artifacts. The owned whole-artifact staging cap remains unchanged.

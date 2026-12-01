@@ -58,3 +58,7 @@ The new opt-in IndexedStore uses an independent protected SQLite revocation inde
 ## Mission 03C1: bounded owned artifact staging
 
 The trusted host can stage up to 16 MiB of privately owned artifact bytes using VersionAuthority and IndexedStore together. Stage checks signed geometry, complete bytes, live publisher/version and manifest/content revocations before advancing the checkpoint. Admission consumes the opaque stage, rechecks current policy and releases only those owned bytes. No filename-based trust or automatic execution. See [staging contract](docs/STAGED_ADMISSION.md).
+
+## Mission 03C2: verified selective chunk streaming
+
+`VersionAuthority::begin_stream` verifies a complete signed artifact with bounded memory, checks every chunk fingerprint plus manifest and content fingerprints against the live index, then commits the version and issues an opaque process-local session. `admit_chunk` verifies freshly read exact bytes and live policy for each requested chunk, releasing only private owned bytes. Supports the existing 256 GiB manifest geometry and 4 MiB chunk cap without retaining the complete artifact. See [streaming contract](docs/CHUNK_STREAMING.md). No file-backed immutable storage, model loading or recall of previously released bytes.
