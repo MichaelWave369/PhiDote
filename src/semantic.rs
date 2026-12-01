@@ -214,3 +214,6 @@ impl Validator {
         Ok(Report{disposition:if passed {Disposition::ChecksPassed}else{Disposition::HoldForReview},claims:reports})
     }
 }
+
+mod evidence;
+pub use evidence::{EvidenceLink, EvidenceValidator, EvidenceReceipt, ClaimTrace, ReferenceTrace, ReplayError, EvaluationCase, EvaluationMetrics, evaluate_corpus, MAX_CASES};
