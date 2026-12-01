@@ -66,3 +66,7 @@ The trusted host can stage up to 16 MiB of privately owned artifact bytes using 
 ## Mission 04A: deterministic structured-claim checks
 
 The new `semantic::Validator` checks bounded typed integer claims against host-configured reference facts and exact postfix rules. Reports distinguish consistency, inconsistency and uncertainty, and flag contradictory assertions in identical context/subject/property/unit scopes. Empty, conflicted or uncertain batches never pass. No arbitrary code execution, automatic admission, natural-language extraction or truth certification. See [semantic contract](docs/SEMANTIC_VALIDATION.md).
+
+## Mission 04B: evidence-linked semantic receipts
+
+`semantic::EvidenceValidator` requires exact source labels and content fingerprints for reference facts, commits the complete configured policy and ordered claims with canonical SHA-256 transcripts, records rule fingerprints and declared fact dependencies, and supports deterministic receipt replay. A bounded labeled corpus evaluator reports correct passes/holds, false passes/holds and invalid cases separately. These are synthetic policy outcomes, not calibrated truth estimates. See [receipt contract](docs/SEMANTIC_RECEIPTS.md).
