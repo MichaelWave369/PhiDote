@@ -204,3 +204,29 @@ impl IndexedStore<SqliteAnchor> {
         Self::attach(OperatorStore::attach(new,self.operator.keys),self.index)
     }
 }
+
+impl<A: TrustedAnchor> IndexedStore<A> {
+    /// Internal cross-authority gate. Lock order is index, then artifact
+    /// authority. No user-supplied callbacks or readers may run under this lock.
+    pub(crate) fn with_artifact_check<T>(
+        &mut self, digests: &[Fingerprint],
+        action: impl FnOnce([u8;32]) -> crate::artifact::Result<T>,
+    ) -> crate::artifact::Result<T> {
+        use crate::artifact::Error as ArtifactError;
+        let id = self.operator.store.journal.id;
+        let tx = self.index.conn.transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(|e| ArtifactError::Index(Error::Sql(e)))?;
+        revision(&tx,&id).map_err(ArtifactError::Index)?;
+        if !self.operator.store.checked(|s| s.policy.revoked.is_empty()).map_err(ArtifactError::Index)? {
+            return Err(ArtifactError::Index(Error::Invalid));
+        }
+        for digest in digests {
+            if contains(&tx,*digest).map_err(ArtifactError::Index)? {
+                return Err(ArtifactError::RevokedContent);
+            }
+        }
+        let result = action(id)?;
+        tx.commit().map_err(|e| ArtifactError::Index(Error::Sql(e)))?;
+        Ok(result)
+    }
+}

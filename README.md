@@ -54,3 +54,7 @@ The new opt-in IndexedStore uses an independent protected SQLite revocation inde
 ## Mission 03B: durable artifact version authority
 
 `VersionAuthority` is an independently protected SQLite policy store with explicit publisher registration, global signer revocation, compare-and-swap key rotation and transactional full-stream verification before checkpoint advancement. Versions and exact manifest/content digests persist across restart. See [authority contract](docs/VERSION_AUTHORITY.md). This is not a model execution permission or proof of semantic safety; storage rollback protection and privileged operator isolation are host prerequisites.
+
+## Mission 03C1: bounded owned artifact staging
+
+The trusted host can stage up to 16 MiB of privately owned artifact bytes using VersionAuthority and IndexedStore together. Stage checks signed geometry, complete bytes, live publisher/version and manifest/content revocations before advancing the checkpoint. Admission consumes the opaque stage, rechecks current policy and releases only those owned bytes. No filename-based trust or automatic execution. See [staging contract](docs/STAGED_ADMISSION.md).

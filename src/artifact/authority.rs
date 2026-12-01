@@ -163,3 +163,6 @@ impl VersionAuthority {
         Ok(receipt)
     }
 }
+
+mod staging;
+pub use staging::{StagedArtifact, AdmittedArtifact, MAX_STAGED_BYTES};
