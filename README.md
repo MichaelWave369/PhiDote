@@ -78,3 +78,7 @@ The new `semantic::Validator` checks bounded typed integer claims against host-c
 ## Mission 05B: lineage-bound semantic evidence
 
 `semantic::corroboration::EvidenceBoundary` binds semantic receipts to the exact reviewed source graph, observations and corroboration threshold, requiring both semantic and lineage checks. Live replay checks all registered source fingerprints and receipt commitments against the current protected IndexedStore. Revoking a registered ancestor blocks its derived evidence snapshot; no silently discarded evidence. See [bound evidence contract](docs/BOUND_EVIDENCE.md). This is snapshot eligibility, not truth or a runtime lease.
+
+## Mission 06A: offline behavioral regression accounting
+
+`behavior::Suite` commits a bounded host-reviewed fixture suite, checks exact reply/abstention expectations and recorded boundary violations, counts missing/failed trials, and compares baseline and candidate under identical declared configuration. No regression can be offset by improvements. Both runs must pass all planned slots. See [behavior contract](docs/BEHAVIOR_REGRESSION.md). No model execution, automatic safety certification or admission.
