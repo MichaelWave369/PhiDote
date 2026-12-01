@@ -74,3 +74,7 @@ The new `semantic::Validator` checks bounded typed integer claims against host-c
 ## Mission 05A: declared source lineage and corroboration
 
 `semantic::lineage::Lineage` validates a bounded source ancestry DAG and conservatively groups connected sources through ancestry, exact byte fingerprints and reviewed correlation domains. Unknown ancestry cannot count as independent support. A scoped assessment requires at least two reviewed nonconflicting groups, with any relevant contradiction or unresolved group holding for review. See [lineage contract](docs/SOURCE_LINEAGE.md). This is conditional on host-reviewed provenance, not automatic discovery or proof of truth.
+
+## Mission 05B: lineage-bound semantic evidence
+
+`semantic::corroboration::EvidenceBoundary` binds semantic receipts to the exact reviewed source graph, observations and corroboration threshold, requiring both semantic and lineage checks. Live replay checks all registered source fingerprints and receipt commitments against the current protected IndexedStore. Revoking a registered ancestor blocks its derived evidence snapshot; no silently discarded evidence. See [bound evidence contract](docs/BOUND_EVIDENCE.md). This is snapshot eligibility, not truth or a runtime lease.

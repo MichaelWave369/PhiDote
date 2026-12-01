@@ -138,7 +138,7 @@ fn receipt_hash(policy:Fingerprint,claims:Fingerprint,report:&Report,traces:&[Cl
 /// facts; this layer does not infer source independence.
 pub struct EvidenceValidator {
     validator: Validator,
-    links: BTreeMap<Field,EvidenceLink>,
+    pub(super) links: BTreeMap<Field,EvidenceLink>,
     policy_digest: Fingerprint,
 }
 
